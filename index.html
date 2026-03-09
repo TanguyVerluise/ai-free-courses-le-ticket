@@ -299,7 +299,7 @@
     }
 
     /* ========================================
-       CE QUE VOUS ALLEZ APPRENDRE
+       CE QUE TU VAS APPRENDRE
        ======================================== */
     .skills-grid {
       display: grid;
@@ -408,7 +408,7 @@
     .week-title {
       font-size: 22px;
       font-weight: 700;
-      margin-bottom: 20px;
+      margin-bottom: 8px;
       color: #1a1a1a;
     }
 
@@ -428,6 +428,41 @@
     .week-tag.orange { background: #fff3e0; color: #D97706; }
     .week-tag.lime { background: #ecfccb; color: #65a30d; }
 
+    /* Week summary block */
+    .week-summary {
+      background: #FAF9F6;
+      border: 1px solid #ece9e2;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .week-objective {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .week-skills-unlocked {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      background: #f0ebe3;
+      color: #b07a2e;
+    }
+
+    /* Resources */
     .resources-list {
       display: flex;
       flex-direction: column;
@@ -499,6 +534,104 @@
     .type-interactive { background: #dbeafe; color: #1e40af; }
     .type-doc { background: #f3f4f6; color: #4b5563; }
     .type-repo { background: #dcfce7; color: #166534; }
+
+    /* Week certification badge */
+    .week-cert {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+    }
+
+    .week-cert-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .week-cert-text {
+      font-size: 13px;
+      color: #92400e;
+      line-height: 1.4;
+    }
+
+    .week-cert-text strong {
+      font-weight: 700;
+    }
+
+    .week-cert-text a {
+      color: #D97706;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .week-cert-text a:hover {
+      color: #b86305;
+    }
+
+    /* ========================================
+       CERTIFICATIONS
+       ======================================== */
+    .certifications-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .cert-card {
+      background: #fff;
+      border: 1px solid #E5E2DB;
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .cert-card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transform: translateY(-2px);
+    }
+
+    .cert-medal {
+      font-size: 36px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .cert-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1a1a1a;
+    }
+
+    .cert-provider {
+      font-size: 12px;
+      font-weight: 600;
+      color: #D97706;
+      margin-bottom: 8px;
+    }
+
+    .cert-card p {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.4;
+    }
+
+    .cert-week {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      background: #f0ebe3;
+      color: #b07a2e;
+    }
 
     /* ========================================
        POUR QUI
@@ -617,25 +750,15 @@
       padding: 28px 36px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .cost-banner-text {
+      justify-content: center;
+      gap: 8px;
       font-size: 16px;
       color: #444;
     }
 
-    .cost-banner-text strong {
+    .cost-banner strong {
       color: #1a1a1a;
       font-weight: 700;
-    }
-
-    .cost-banner .cta-button {
-      width: auto;
-      padding: 12px 28px;
-      font-size: 14px;
-      white-space: nowrap;
     }
 
     /* ========================================
@@ -693,6 +816,10 @@
 
       .audience-grid {
         grid-template-columns: 1fr;
+      }
+
+      .certifications-grid {
+        grid-template-columns: 1fr 1fr;
       }
 
       .transparency-grid {
@@ -786,6 +913,10 @@
       .resource {
         padding: 14px 16px;
       }
+
+      .certifications-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -795,10 +926,11 @@
        NAVIGATION
        ========================================== -->
   <nav>
-    <div class="nav-logo">Le Ticket <span>·</span> Formation IA</div>
+    <div class="nav-logo">Le Ticket <span>&middot;</span> Formation IA</div>
     <ul class="nav-links" id="navLinks">
       <li><a href="#competences">Comp&eacute;tences</a></li>
       <li><a href="#programme">Programme</a></li>
+      <li><a href="#certifications">Certifs</a></li>
       <li><a href="#pour-qui">Pour qui</a></li>
       <li><a href="#limites">Limites</a></li>
     </ul>
@@ -818,7 +950,7 @@
         <div>
           <span class="hero-tag">Ressources gratuites &middot; Sources officielles</span>
           <h1>Claude Code pour les <span class="accent">Product Managers</span></h1>
-          <p class="hero-subtitle">Le programme du cours Maven d'Aman Khan &amp; Eric Xiao (2&nbsp;500&nbsp;$) enti&egrave;rement reconstruit avec des ressources gratuites &mdash; Anthropic, DeepLearning.AI, ccforpms.com &amp; GitHub. 6&nbsp;semaines, &agrave; votre rythme.</p>
+          <p class="hero-subtitle">Tu connais le cours Maven d'Aman Khan &amp; Eric Xiao &agrave; 2&nbsp;500&nbsp;$ ? On a reconstruit le m&ecirc;me programme avec uniquement des ressources gratuites. M&ecirc;me contenu, z&eacute;ro facture. 6&nbsp;semaines, &agrave; ton rythme, pas d'excuse.</p>
           <div class="hero-stats">
             <div class="hero-stat">
               <div class="hero-stat-value">6</div>
@@ -845,43 +977,43 @@
             <li><span class="check">&#10003;</span> Cours interactifs Anthropic &amp; ccforpms.com</li>
             <li><span class="check">&#10003;</span> Exercices hands-on &amp; repos GitHub</li>
             <li><span class="check">&#10003;</span> Sources 100 % officielles &amp; &agrave; jour</li>
-            <li><span class="check">&#10003;</span> Programme structur&eacute; semaine par semaine</li>
+            <li><span class="check">&#10003;</span> 4 certifications gratuites &agrave; d&eacute;crocher</li>
           </ul>
           <a href="#programme" class="cta-button">Voir le programme complet &darr;</a>
-          <p class="hero-card-footer">Aucune inscription requise</p>
+          <p class="hero-card-footer">Aucune inscription requise &middot; Tu ouvres et tu commences</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ==========================================
-       CE QUE VOUS ALLEZ APPRENDRE
+       CE QUE TU VAS APPRENDRE
        ========================================== -->
   <section class="section" id="competences">
     <div class="container">
       <div class="section-label">Comp&eacute;tences</div>
-      <h2 class="section-title">Ce que vous allez apprendre</h2>
-      <p class="section-subtitle">Les 4 piliers d'un Product Manager augment&eacute; par l'IA.</p>
+      <h2 class="section-title">Ce que tu vas apprendre (pour de vrai)</h2>
+      <p class="section-subtitle">4 blocs de comp&eacute;tences. Z&eacute;ro bullshit, que du concret.</p>
       <div class="skills-grid">
         <div class="skill-card">
           <span class="skill-icon">&#x1F4A1;</span>
           <h3>Brainstormer des features produit utiles</h3>
-          <p>Configurer Claude Code sur un codebase, fournir le bon contexte, appliquer le design thinking assist&eacute; par IA.</p>
+          <p>Configurer Claude Code sur un codebase, lui donner le bon contexte, et appliquer le design thinking assist&eacute; par IA. Fini les specs dans le vide.</p>
         </div>
         <div class="skill-card">
           <span class="skill-icon">&#x1F3A8;</span>
-          <h3>Prototyper et communiquer vos id&eacute;es</h3>
-          <p>Utiliser les agents comme UX designer, cr&eacute;er storyboards, wireframes et prototypes parall&egrave;les.</p>
+          <h3>Prototyper et communiquer tes id&eacute;es</h3>
+          <p>Utiliser les agents comme UX designer, g&eacute;n&eacute;rer storyboards, wireframes et prototypes en parall&egrave;le. Tu montres, tu ne racontes plus.</p>
         </div>
         <div class="skill-card">
           <span class="skill-icon">&#x26A1;</span>
           <h3>Ma&icirc;triser Claude Code en power user</h3>
-          <p>CLAUDE.md, MCP, web search, tests, code review, agents parall&egrave;les et sub-agents.</p>
+          <p>CLAUDE.md, MCP, web search, tests, code review, agents parall&egrave;les, sub-agents. Le toolkit complet pour &ecirc;tre 10x plus efficace.</p>
         </div>
         <div class="skill-card">
           <span class="skill-icon">&#x1F4CA;</span>
-          <h3>IA sur tout le cycle de d&eacute;veloppement</h3>
-          <p>Data client, documentation, QA automatis&eacute;, evals, observabilit&eacute; et strat&eacute;gie produit.</p>
+          <h3>IA sur tout le cycle produit</h3>
+          <p>Data client, documentation, QA automatis&eacute;, evals, observabilit&eacute;. Tu couvres le cycle de A &agrave; Z, pas juste l'id&eacute;ation.</p>
         </div>
       </div>
     </div>
@@ -895,7 +1027,7 @@
       <div class="syllabus-header">
         <div class="section-label">Programme</div>
         <h2 class="section-title">6 semaines pour devenir un PM augment&eacute;</h2>
-        <p class="section-subtitle">Chaque semaine combine cours vid&eacute;o, exercices interactifs et documentation. Avancez &agrave; votre rythme.</p>
+        <p class="section-subtitle">Chaque semaine combine vid&eacute;os, exercices interactifs et docs. Tu avances &agrave; ton rythme, personne ne te chrono.</p>
       </div>
 
       <div class="timeline">
@@ -904,6 +1036,15 @@
         <div class="week">
           <div class="week-dot green">1</div>
           <h3 class="week-title">Semaine 1 &middot; Setup &amp; Fondamentaux <span class="week-tag green">D&eacute;butant</span></h3>
+          <div class="week-summary">
+            <div class="week-objective"><strong>Objectif :</strong> Installer Claude Code, comprendre comment il fonctionne et lancer tes premi&egrave;res commandes. &Agrave; la fin de la semaine, tu as un environnement qui tourne et tu sais d&eacute;j&agrave; faire des trucs concrets.</div>
+            <div class="week-skills-unlocked">
+              <span class="skill-tag">&#x1F513; Installation CLI</span>
+              <span class="skill-tag">&#x1F513; Premiers prompts</span>
+              <span class="skill-tag">&#x1F513; Navigation codebase</span>
+              <span class="skill-tag">&#x1F513; MCP basics</span>
+            </div>
+          </div>
           <div class="resources-list">
             <div class="resource">
               <span class="resource-badge">&#x1F3AC;</span>
@@ -941,12 +1082,25 @@
               </div>
             </div>
           </div>
+          <div class="week-cert">
+            <span class="week-cert-icon">&#x1F3C5;</span>
+            <div class="week-cert-text"><strong>Certification disponible :</strong> <a href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" rel="noopener">Claude Code in Action &mdash; Anthropic Skilljar</a> &middot; Certificat gratuit apr&egrave;s 21 le&ccedil;ons</div>
+          </div>
         </div>
 
         <!-- SEMAINE 2 -->
         <div class="week">
           <div class="week-dot blue">2</div>
           <h3 class="week-title">Semaine 2 &middot; Prompt Engineering &amp; Contexte <span class="week-tag blue">Fondamental</span></h3>
+          <div class="week-summary">
+            <div class="week-objective"><strong>Objectif :</strong> Apprendre &agrave; parler &agrave; Claude comme un pro. Tu vas comprendre comment structurer tes prompts, g&eacute;rer le contexte et &eacute;viter les erreurs classiques qui font perdre du temps &agrave; tout le monde.</div>
+            <div class="week-skills-unlocked">
+              <span class="skill-tag">&#x1F513; Prompt engineering</span>
+              <span class="skill-tag">&#x1F513; Context window</span>
+              <span class="skill-tag">&#x1F513; CLAUDE.md</span>
+              <span class="skill-tag">&#x1F513; @mentions &amp; fichiers</span>
+            </div>
+          </div>
           <div class="resources-list">
             <div class="resource">
               <span class="resource-badge">&#x1F3AC;</span>
@@ -990,6 +1144,15 @@
         <div class="week">
           <div class="week-dot purple">3</div>
           <h3 class="week-title">Semaine 3 &middot; MCP, Power-user &amp; Multi-agents <span class="week-tag purple">Avanc&eacute;</span></h3>
+          <div class="week-summary">
+            <div class="week-objective"><strong>Objectif :</strong> Passer au niveau sup&eacute;rieur. Tu vas connecter Claude &agrave; des outils externes via MCP, lancer plusieurs agents en parall&egrave;le et orchestrer des sub-agents sp&eacute;cialis&eacute;s. C'est l&agrave; que &ccedil;a devient vraiment puissant.</div>
+            <div class="week-skills-unlocked">
+              <span class="skill-tag">&#x1F513; Serveurs MCP</span>
+              <span class="skill-tag">&#x1F513; Agents parall&egrave;les</span>
+              <span class="skill-tag">&#x1F513; Sub-agents</span>
+              <span class="skill-tag">&#x1F513; Orchestration</span>
+            </div>
+          </div>
           <div class="resources-list">
             <div class="resource">
               <span class="resource-badge">&#x1F3AC;</span>
@@ -1034,12 +1197,25 @@
               </div>
             </div>
           </div>
+          <div class="week-cert">
+            <span class="week-cert-icon">&#x1F3C5;</span>
+            <div class="week-cert-text"><strong>Certification disponible :</strong> <a href="https://anthropic.skilljar.com/introduction-to-model-context-protocol" target="_blank" rel="noopener">Introduction to MCP &mdash; Anthropic Skilljar</a> &middot; Certificat gratuit</div>
+          </div>
         </div>
 
         <!-- SEMAINE 4 -->
         <div class="week">
           <div class="week-dot pink">4</div>
           <h3 class="week-title">Semaine 4 &middot; PRDs, Data Analysis &amp; Prototypage <span class="week-tag pink">Pratique</span></h3>
+          <div class="week-summary">
+            <div class="week-objective"><strong>Objectif :</strong> Mettre les mains dans le cambouis. Tu vas &eacute;crire des PRDs avec Claude, analyser de la data, et prototyper des apps enti&egrave;res en &laquo;&nbsp;vibe coding&nbsp;&raquo;. Le genre de trucs qui impressionne en sprint review.</div>
+            <div class="week-skills-unlocked">
+              <span class="skill-tag">&#x1F513; PRD socratique</span>
+              <span class="skill-tag">&#x1F513; Data analysis</span>
+              <span class="skill-tag">&#x1F513; Vibe coding</span>
+              <span class="skill-tag">&#x1F513; Prototypage rapide</span>
+            </div>
+          </div>
           <div class="resources-list">
             <div class="resource">
               <span class="resource-badge">&#x1F3AC;</span>
@@ -1077,12 +1253,25 @@
               </div>
             </div>
           </div>
+          <div class="week-cert">
+            <span class="week-cert-icon">&#x1F3C5;</span>
+            <div class="week-cert-text"><strong>Certification disponible :</strong> <a href="https://www.coursera.org/learn/claude-code" target="_blank" rel="noopener">Claude Code &mdash; Vanderbilt University / Coursera</a> &middot; Certificat gratuit en mode audit</div>
+          </div>
         </div>
 
         <!-- SEMAINE 5 -->
         <div class="week">
           <div class="week-dot orange">5</div>
           <h3 class="week-title">Semaine 5 &middot; Evals, Observabilit&eacute; &amp; Strat&eacute;gie <span class="week-tag orange">Expert</span></h3>
+          <div class="week-summary">
+            <div class="week-objective"><strong>Objectif :</strong> Apprendre &agrave; mesurer si tes agents font vraiment du bon boulot (spoiler : c'est pas toujours le cas). Tu vas d&eacute;couvrir les evals, le tracing et la strat&eacute;gie produit assist&eacute;e. Fun fact : le cours Evals est donn&eacute; par Aman Khan, le m&ecirc;me gars que le cours Maven. Sauf que l&agrave; c'est gratuit.</div>
+            <div class="week-skills-unlocked">
+              <span class="skill-tag">&#x1F513; Evals &amp; LLM-as-Judge</span>
+              <span class="skill-tag">&#x1F513; Tracing</span>
+              <span class="skill-tag">&#x1F513; Strat&eacute;gie produit IA</span>
+              <span class="skill-tag">&#x1F513; Observabilit&eacute;</span>
+            </div>
+          </div>
           <div class="resources-list">
             <div class="resource">
               <span class="resource-badge">&#x1F3AC;</span>
@@ -1119,6 +1308,15 @@
         <div class="week">
           <div class="week-dot lime">6</div>
           <h3 class="week-title">Semaine 6 &middot; Projet Final <span class="week-tag lime">Capstone</span></h3>
+          <div class="week-summary">
+            <div class="week-objective"><strong>Objectif :</strong> Tout assembler. Tu prends un vrai probl&egrave;me produit, tu utilises tout ce que tu as appris, et tu livres un projet de bout en bout. C'est le moment de prouver que tu n'as pas juste regard&eacute; des vid&eacute;os.</div>
+            <div class="week-skills-unlocked">
+              <span class="skill-tag">&#x1F513; Projet end-to-end</span>
+              <span class="skill-tag">&#x1F513; Workflow complet</span>
+              <span class="skill-tag">&#x1F513; Patterns agents avanc&eacute;s</span>
+              <span class="skill-tag">&#x1F513; PM Skills library</span>
+            </div>
+          </div>
           <div class="resources-list">
             <div class="resource">
               <span class="resource-badge">&#x1F3AC;</span>
@@ -1156,27 +1354,82 @@
   </section>
 
   <!-- ==========================================
+       CERTIFICATIONS
+       ========================================== -->
+  <section class="section" id="certifications">
+    <div class="container">
+      <div class="section-label">Certifications</div>
+      <h2 class="section-title">4 certifs gratuites &agrave; d&eacute;crocher en chemin</h2>
+      <p class="section-subtitle">Pas juste pour LinkedIn (bon ok, un peu pour LinkedIn). Chaque certif valide un vrai bloc de comp&eacute;tences.</p>
+      <div class="certifications-grid">
+        <div class="cert-card">
+          <span class="cert-medal">&#x1F3C5;</span>
+          <h3>Claude Code in Action</h3>
+          <div class="cert-provider">Anthropic Skilljar</div>
+          <p>21 le&ccedil;ons &middot; Architecture, setup, MCP, Hooks, int&eacute;gration GitHub</p>
+          <span class="cert-week">Semaine 1</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-medal">&#x1F3C5;</span>
+          <h3>Introduction to MCP</h3>
+          <div class="cert-provider">Anthropic Skilljar</div>
+          <p>SDK Python, 3 primitives MCP, MCP Inspector</p>
+          <span class="cert-week">Semaine 3</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-medal">&#x1F3C5;</span>
+          <h3>Claude Code</h3>
+          <div class="cert-provider">Vanderbilt University / Coursera</div>
+          <p>CLAUDE.md, Best-of-N pattern, agents parall&egrave;les, git worktrees</p>
+          <span class="cert-week">Semaine 4</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-medal">&#x1F3C6;</span>
+          <h3>Prompt Engineering Tutorial</h3>
+          <div class="cert-provider">Anthropic GitHub</div>
+          <p>9 chapitres Jupyter, 33 000+ stars &middot; Completion badge</p>
+          <span class="cert-week">Semaine 2</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-medal">&#x1F3C6;</span>
+          <h3>Evaluating AI Agents</h3>
+          <div class="cert-provider">DeepLearning.AI</div>
+          <p>Par Aman Khan &middot; Tracing, LLM-as-Judge, exp&eacute;rimentations</p>
+          <span class="cert-week">Semaine 5</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-medal">&#x1F3C6;</span>
+          <h3>Tous les cours DeepLearning.AI</h3>
+          <div class="cert-provider">DeepLearning.AI</div>
+          <p>6 cours vid&eacute;o avec certificat de compl&eacute;tion &agrave; chaque fois</p>
+          <span class="cert-week">Semaines 1&ndash;6</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
        POUR QUI
        ========================================== -->
   <section class="section" id="pour-qui">
     <div class="container">
       <div class="section-label">Pour qui</div>
-      <h2 class="section-title">Cette formation est faite pour vous si&hellip;</h2>
+      <h2 class="section-title">C'est fait pour toi si&hellip;</h2>
       <div class="audience-grid">
         <div class="audience-card">
           <span class="audience-icon">&#x1F3AF;</span>
           <h3>Product Managers</h3>
-          <p>Comprendre comment l'IA transforme le d&eacute;veloppement produit et gagner un avantage concurrentiel d&eacute;cisif.</p>
+          <p>Tu veux comprendre comment l'IA transforme le dev produit et prendre un avantage concret sur les PMs qui n'ont pas encore compris le game.</p>
         </div>
         <div class="audience-card">
           <span class="audience-icon">&#x1F3A8;</span>
           <h3>UX Designers</h3>
-          <p>Donner vie &agrave; ses id&eacute;es en construisant de vraies apps — du wireframe au prototype fonctionnel.</p>
+          <p>Tu veux donner vie &agrave; tes id&eacute;es toi-m&ecirc;me, sans attendre qu'un dev ait du bandwidth. Du wireframe au proto fonctionnel.</p>
         </div>
         <div class="audience-card">
           <span class="audience-icon">&#x1F680;</span>
           <h3>Fondateurs &amp; makers</h3>
-          <p>Prototyper et shipper sans d&eacute;pendre de d&eacute;veloppeurs. De l'id&eacute;e au MVP en quelques jours.</p>
+          <p>Tu veux prototyper et shipper sans d&eacute;pendre de qui que ce soit. De l'id&eacute;e au MVP en quelques jours, pas en quelques mois.</p>
         </div>
       </div>
     </div>
@@ -1190,37 +1443,36 @@
       <div class="transparency-header">
         <div class="section-label">Transparence</div>
         <h2 class="section-title">Ce que cette formation ne remplace pas</h2>
-        <p class="section-subtitle">Nous croyons en l'honn&ecirc;tet&eacute;. Voici ce que vous obtenez &mdash; et ce qui manque.</p>
+        <p class="section-subtitle">On ne va pas te vendre du r&ecirc;ve. Voici ce que tu obtiens &mdash; et ce qui manque.</p>
       </div>
 
       <div class="transparency-card">
         <div class="transparency-grid">
           <div class="transparency-col">
-            <h3 class="green">&#10003; Ce que vous obtenez</h3>
+            <h3 class="green">&#10003; Ce que tu obtiens</h3>
             <ul class="transparency-list">
               <li><span class="icon-check">&#10003;</span> 80&ndash;90 % du contenu du cours Maven</li>
               <li><span class="icon-check">&#10003;</span> Sources 100 % officielles et &agrave; jour</li>
               <li><span class="icon-check">&#10003;</span> 6 cours vid&eacute;o gratuits DeepLearning.AI</li>
               <li><span class="icon-check">&#10003;</span> Exercices hands-on et repos GitHub</li>
-              <li><span class="icon-check">&#10003;</span> Cours Evals du m&ecirc;me instructeur (Aman Khan) gratuitement</li>
+              <li><span class="icon-check">&#10003;</span> Le cours Evals du m&ecirc;me instructeur (Aman Khan), gratuitement</li>
             </ul>
           </div>
           <div class="transparency-col">
             <h3 class="red">&#10007; Ce qui manque</h3>
             <ul class="transparency-list">
-              <li><span class="icon-x">&#10007;</span> Instruction live et sessions Q&amp;A</li>
-              <li><span class="icon-x">&#10007;</span> Dynamique de cohorte et accountability</li>
-              <li><span class="icon-x">&#10007;</span> Troubleshooting personnalis&eacute;</li>
-              <li><span class="icon-x">&#10007;</span> Guest lectures exclusives</li>
-              <li><span class="icon-x">&#10007;</span> Communaut&eacute; Slack priv&eacute;e</li>
+              <li><span class="icon-x">&#10007;</span> L'instruction live et les sessions Q&amp;A</li>
+              <li><span class="icon-x">&#10007;</span> La dynamique de cohorte et l'accountability</li>
+              <li><span class="icon-x">&#10007;</span> Le troubleshooting personnalis&eacute;</li>
+              <li><span class="icon-x">&#10007;</span> Les guest lectures exclusives</li>
+              <li><span class="icon-x">&#10007;</span> La communaut&eacute; Slack priv&eacute;e</li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="cost-banner">
-        <div class="cost-banner-text">Le seul co&ucirc;t r&eacute;current : <strong>Claude Pro &agrave; 20 $/mois</strong> pour profiter pleinement de Claude Code.</div>
-        <a href="https://claude.ai/upgrade" target="_blank" rel="noopener" class="cta-button">Essayer Claude Pro &rarr;</a>
+        Seul co&ucirc;t r&eacute;current : <strong>Claude Pro &agrave; 20 $/mois</strong> pour profiter pleinement de Claude Code.
       </div>
     </div>
   </section>
@@ -1244,7 +1496,6 @@
        JAVASCRIPT — Mobile nav toggle
        ========================================== -->
   <script>
-    // Mobile navigation toggle
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
 
@@ -1252,7 +1503,6 @@
       navLinks.classList.toggle('active');
     });
 
-    // Close mobile nav on link click
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('active');
